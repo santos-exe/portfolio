@@ -1,0 +1,105 @@
+/* General reset and body */
+body {
+    font-family: Arial, sans-serif;
+    background: #121212; /* Dark background to match your portfolio */
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+/* Calculator container */
+.calculator {
+    width: 300px;
+    background: #1e1e1e; /* Dark calculator body */
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Display screen */
+.display {
+    background: #000000;
+    color: #00ff00; /* Green text for retro calculator feel */
+    font-size: 2em;
+    text-align: right;
+    padding: 20px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    min-height: 50px;
+    overflow: hidden;
+    word-wrap: break-word;
+}
+
+/* Buttons grid */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+/* Button styles */
+.btn {
+    padding: 20px;
+    font-size: 1.2em;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    background: #333333;
+    color: #ffffff;
+}
+
+.btn:hover {
+    background: #555555;
+    transform: scale(1.05);
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+/* Specific button types */
+.operator {
+    background: #ff9500; /* Orange for operators */
+}
+
+.operator:hover {
+    background: #e68900;
+}
+
+.equals {
+    background: #00ff00; /* Green for equals */
+    grid-column: span 2; /* Spans two columns */
+}
+
+.equals:hover {
+    background: #00e600;
+}
+
+.clear {
+    background: #ff3b30; /* Red for clear */
+}
+
+.clear:hover {
+    background: #e6352a;
+}
+
+.zero {
+    grid-column: span 2; /* Zero button spans two columns */
+}
+
+/* Responsive design */
+@media (max-width: 400px) {
+    .calculator {
+        width: 90%;
+    }
+    .btn {
+        padding: 15px;
+        font-size: 1em;
+    }
+}
