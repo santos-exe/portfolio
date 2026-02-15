@@ -4,29 +4,42 @@
   <meta charset="UTF-8">
   <title>Portfolio</title>
   <link rel="stylesheet" href="src/assets/css/style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 <body>
-  <!-- Loading Screen -->
-    <!-- <div id="loading-screen">
+  <!-- Loading Screen
+  <div id="loading-screen">
         <div class="spinner"></div>
         <p>Loading...</p>
     </div> -->
 
   <nav class="navbar">
-    <div class="logo">SANTOSH CHUDALI</div>
-    <button id="theme-toggle"><span id="theme-icon">☀️</span> Toggle Theme</button>
+  <div class="logo"><h3> My Site</h3></div>
+  
+  <!-- Sliding Theme Toggle -->
+  <label class="theme-switch" aria-label="Toggle theme">
+    <input type="checkbox" id="theme-toggle">
+    <span class="slider"></span>
+  </label>
 
-    <ul class="nav-links">
-      <li><a href="#home">Home</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#gallery">Gallery</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
+  <button class="burger" id="burger" aria-label="Toggle menu">
+    <span class="bar"></span>
+    <span class="bar"></span>
+    <span class="bar"></span>
+  </button>
 
-  <section id="home" class="hero"  >
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+  <section id="home" class="hero animate-on-scroll"  >
     <div class="hero-text">
-      <h1>Hi,<br> I am Santosh Chudali</h1>
+      <h1 id="typewriter">Hi,I am Santosh Chudali</h1>
       <p>Web Developer</p>
       <!-- <button>View My Work</button> -->
     </div>
@@ -35,22 +48,19 @@
     </div>
   </section>
 
-  <section id="about" class="about">
-    <div class="about-image">
-      <img src="src/assets/img/WhatsApp Image 2026-02-09 at 7.48.33 PM.jpeg" alt="about">
-    </div>
-    <div class="about-text">
-      <h1 style="color:  #a49ae3;">About Me</h1>
-      <p style="font-family: 'Times New Roman', Times, serif; size: 15cm; font-size: 150%;">
-        <li>I am a web developer focused on making clean and responsive websites.</li><br> 
-        <li>I work with HTML, Css, and Js.</li>
-        <br>
-        <li>I have basic to advance level knowledge on C language.</li>
-      </p>
-    </div>
+  <section id="about" class="about animate-on-scroll">
+  <div class="about-image">
+    <img src="src/assets/img/WhatsApp Image 2026-02-09 at 7.48.33 PM.jpeg" alt="about">
+  </div>
+  <div class="about-text">
+    <h1 style="color: #a49ae3;">About Me</h1>
+    <p style="font-family: 'Times New Roman', Times, serif; font-size: 120%;"> <!-- Reduced font-size for better readability -->
+      I am a web developer focused on making clean and responsive websites. I work with HTML, CSS, and JS. I have basic to advanced level knowledge in C language.
+    </p>
+  </div>
   </section>
 
-  <section id="gallery" class="gallery">
+  <section id="gallery" class="gallery animate-on-scroll">
     <h2>Gallery</h2>
     <div class="gallery-grid">
       <div class="card1" id="open-calculator"><img src="src/assets/img/Screenshot 2026-02-14 235645.png"></div>
@@ -59,7 +69,34 @@
     </div>
   </section>
 
-  <section id="contact" class="contact">
+    </section> <!-- End of about section -->
+
+  <!-- New Projects Section -->
+  <section id="projects" class="projects animate-on-scroll">
+    <h2>Projects</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <h3>Calculator App</h3>
+        <p>A simple calculator built with HTML, CSS, and JavaScript.</p>
+        <img src="src/assets/img/htmlcode.png">
+        <a href="https://github.com/santos-exe/portfolio/blob/349687e5edc22c420ba1c34c750b923fdb3341c9/calc.html" target="_blank" class="project-link">View on GitHub</a>
+      </div>
+      <div class="project-card">
+        <h3>Portfolio Website</h3>
+        <p>A responsive personal portfolio site using modern web technologies.</p>
+        <img src="src/assets/img/htmlcode.png">
+        <a href="https://github.com/santos-exe/portfolio/blob/349687e5edc22c420ba1c34c750b923fdb3341c9/index.html" target="_blank" class="project-link">View on GitHub</a>
+      </div>
+      <div class="project-card">
+        <h3>Analog Clock</h3>
+        <p>An app that fetches real-time weather data from an API.</p>
+        <img src="src/assets/img/htmlcode.png">
+        <a href="https://github.com/yourusername/weather-app" target="_blank" class="project-link">View on GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact animate-on-scroll">
     <h2>Contact Me</h2>
     <div class="contact-container">
       <form class="contact-form">
@@ -89,5 +126,6 @@
   </footer>
 
   <script src="src/assets/js/script.js"></script>
+  
 </body>
 </html>

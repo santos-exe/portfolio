@@ -2,7 +2,7 @@
 :root {
     --bg-color: #f5f5f5; /* Light background */
     --text-color: #000000; /* Light text */
-    --nav-bg: #1e1e2f; /* Light navbar */
+    --nav-bg: linear-gradient(120deg, #6767ed, #dec1f0); /* Light navbar gradient (matches hero but darker) */
     --card-bg: #ffffff; /* Light card backgrounds */
     --hero-bg: linear-gradient(120deg, #6a5acd, #836fff); /* Light hero gradient */
     --hero-bg-image: url('../img/lighttheme.png'); /* Light mode image */
@@ -13,12 +13,71 @@
 body.dark-theme {
     --bg-color: #121212; /* Dark background */
     --text-color: #ffffff; /* Dark text */
-    --nav-bg: #2a2a3a; /* Dark navbar */
-    --card-bg: #1e1e1e; /* Dark card backgrounds */
+    --nav-bg: linear-gradient(120deg, #0a0a28, #6e6e9f); /* Dark navbar gradient (darker shades) */
+    --card-bg: #4b4b4b; /* Dark card backgrounds */
     --hero-bg: linear-gradient(120deg, #4a4a7a, #5a5a9a); /* Dark hero gradient */
     --hero-bg-image: url('../img/darktheme.png'); /* Dark mode image */
     --footer-bg: #2a2a3a; /* Dark footer */
     --contact-bg: #1e1e1e; /* Dark contact section */
+}
+/* Sliding Theme Toggle Styles */
+.theme-switch {
+  position: relative;
+  display: inline-block;
+  width: 60px;
+  height: 34px;
+  margin-left: auto;
+}
+
+.theme-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--card-bg); /* Light bg for slider */
+  transition: 0.4s;
+  border-radius: 34px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 2px solid rgba(0, 0, 0, 0.2); /* Subtle border to prevent merging */
+}
+
+.slider:before {
+  position: absolute;
+  content: "☀️"; /* Sun icon for light mode */
+  height: 26px;
+  width: 26px;
+  left: 4px;
+  bottom: 4px;
+  background-color: var(--text-color);
+  transition: 0.4s;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: white; /* Icon color */
+}
+
+input:checked + .slider {
+  background-color: var(--nav-bg); /* Dark bg when toggled */
+}
+
+input:checked + .slider:before {
+  transform: translateX(26px);
+  content: "🌙"; /* Moon icon for dark mode */
+}
+
+/* Hover effect for better UX */
+.theme-switch:hover .slider {
+  box-shadow: inset 0 1px 5px rgba(0, 0, 0, 0.2);
 }
 
 /* General body styling */
@@ -71,27 +130,32 @@ body {
 /* Hero section */
 .hero {
     min-height: 35vh;
-    background: var(--hero-bg), var(--hero-bg-image) !important; /* Layers gradient over image */
+    background: var(--hero-bg-image); /* Layers gradient over image */
     background-size: cover;
-    background-position: center;
+    background-position: left;
     background-repeat: no-repeat;
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 60px 40px;
     color: white;
-    transition: background 0.3s;
+    transition: background 0.1s;
 }
 
 h1:hover {
-    color: #1e1e2f;
+    color: var(--footer-bg); /* Blue in light theme */
+}
+
+body.dark-theme h1:hover {
+    color: var(--card-bg); /* Different color in dark theme (greenish) */
 }
 
 .hero img {
     width: 300px;
     border-radius: 100%;
-    border: white;
+    border: 2px solid var(--text-color); 
     margin-left: 1000px;
+    transition: border-color 0.3s ease;
 }
 
 .hero button {
@@ -102,34 +166,31 @@ h1:hover {
     cursor: pointer;
 }
 
-/* About section */
 .about {
     display: flex;
     padding: 60px 40px;
     gap: 40px;
+    align-items: center; /* Added for better alignment */
 }
 
-.about img {
-    width: 200px;
-    border-radius: 10px;
+.about-text {
+    max-width: 600px; /* Limits width for article-like readability */
+    flex: 1; /* Allows it to grow but respects max-width */
 }
 
-.about p li {
-    size: 10%;
-}
-
-li:hover {
-    color: #6a5acd;
-    margin: left;
-    justify-content: center;
-    padding: 1.5%;
-    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-    font-size: 115%;
+.about p {
+    transition: transform 0.3s ease, box-shadow 0.3s ease, color 0.3s ease, background-color 0.3s ease;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 5px;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 120%;
+    line-height: 1.6; /* Improved line height for readability */
 }
 
 /* Gallery */
 .gallery {
-    padding: 60px 40px;
+    padding: 40px 30px;
 }
 
 .gallery-grid {
@@ -150,28 +211,28 @@ li:hover {
     color: #564b9f;
 }
 
-.card1 {
+.card1, .card2, .card3 {
     background: var(--card-bg);
-    padding: 40px;
+    padding: 20px; /* Reduced from 40px for smaller base size */
     text-align: center;
     border-radius: 10px;
-    transition: background-color 0.3s;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+    cursor: pointer;
 }
 
-.card2 {
-    background: var(--card-bg);
-    padding: 40px;
-    text-align: center;
-    border-radius: 10px;
-    transition: background-color 0.3s;
+.card1 img, .card2 img, .card3 img {
+    width: 80%; /* Responsive within card */
+    max-width: 150px; /* Limits max size */
+    height: auto; /* Maintains aspect ratio */
+    border-radius: 5px; /* Optional: Slight rounding for style */
+    display: block; /* Removes inline spacing */
+    margin: 0 auto; /* Centers the image */
 }
 
-.card3 {
-    background: var(--card-bg);
-    padding: 40px;
-    text-align: center;
-    border-radius: 10px;
-    transition: background-color 0.3s;
+.card1:hover, .card2:hover, .card3:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    background-color: var(--hero-bg);
 }
 
 /* Contact */
@@ -256,4 +317,210 @@ a {
 #theme-icon {
     display: inline-block;
     transition: transform 0.3s;
+}
+
+@media (max-width: 768px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+    .nav-links {
+        display: none; 
+    }
+    
+}
+
+/* Scroll Animation Styles */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(50px); /* Start 50px below */
+    transition: opacity 0.6s ease, transform 0.6s ease; /* Smooth transition */
+}
+
+.animate-on-scroll.animate {
+    opacity: 1;
+    transform: translateY(0); /* End at normal position */
+}
+
+/* Optional: Stagger animations for lists (e.g., skills/projects) */
+.animate-on-scroll:nth-child(odd) {
+    transition-delay: 0.1s; /* Slight delay for odd items */
+}
+
+.animate-on-scroll:nth-child(even) {
+    transition-delay: 0.2s; /* Delay for even items */
+}
+
+/* Burger Menu Styles */
+.burger {
+  display: none; /* Hidden on desktop */
+  flex-direction: column;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  margin-left: 1rem; /* Space from theme toggle */
+  z-index: 1001;
+}
+
+.bar {
+  width: 25px;
+  height: 3px;
+  background-color: #ffffff; /* Adjust to match your theme */
+  margin: 3px 0;
+  transition: 0.3s ease;
+  border-radius: 2px;
+}
+
+/* Toggle animation for burger (X shape when open) */
+.burger.active .bar:nth-child(1) {
+  transform: rotate(-49deg) translate(-5px, 6px);
+}
+
+.burger.active .bar:nth-child(2) {
+  opacity: 0;
+}
+
+.burger.active .bar:nth-child(3) {
+  transform: rotate(45deg) translate(-5px, -6px);
+}
+
+/* Nav Links Toggle */
+#nav-links {
+  transition: transform 0.3s ease, opacity 0.3s ease; /* Smooth slide-in */
+}
+
+/* Mobile Styles */
+@media (max-width: 768px) {
+  .burger {
+    display: flex; /* Show burger on mobile */
+  }
+  #nav-links {
+    position: fixed important!;
+    top: 100%; /* Below nav */
+    left: 0;
+    width: 100%;
+    height: calc(100vh - 60px); /* Full height minus nav height (adjust if needed) */
+    background-color: #fff; /* Match your bg; use var if themed */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transform: translateY(-100%); /* Hidden off-screen */
+    opacity: 0;
+    z-index: 1000;
+    padding: 0;
+  }
+  #nav-links.active {
+    transform: translateY(0); /* Slide down */
+    opacity: 1;
+  }
+  #nav-links li {
+    margin: 1rem 0;
+  }
+  #nav-links a {
+    font-size: 1.2rem; /* Larger for touch */
+  }
+}
+
+.card1, .card2, .card3{
+    background: var(--card-bg);
+    padding: 40px;
+    text-align: center;
+    border-radius: 10px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease; /* Smooth hover transition */
+    cursor: pointer; /* Indicates interactivity */
+}
+
+.card1:hover, .card2:hover, .card3:hover {
+    transform: scale(1.05); /* Slight enlargement */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); /* Lifting shadow */
+    background-color: var(--hero-bg); /* Fade to a highlight color (or use #a49ae3 for consistency) */
+}
+
+/* Hero Image Hover */
+.hero img {
+    width: 300px;
+    border-radius: 100%;
+    border: white;
+    margin-left: 1000px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border 0.3s ease; /* Smooth hover transition */
+    cursor: pointer; /* Indicates interactivity */
+}
+
+.hero img:hover {
+    transform: scale(1.1); /* Slight enlargement */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3); /* Lifting shadow */
+    border: 5px solid var(--accent-color); /* Add a colored border (or use #a49ae3) */
+}
+
+/* About Image Hover */
+.about img {
+    width: 200px;
+    border-radius: 10px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease; /* Smooth hover transition */
+    cursor: pointer; /* Indicates interactivity */
+}
+
+.about img:hover {
+    transform: scale(1.05); /* Slight enlargement */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); /* Lifting shadow */
+    filter: brightness(1.1); /* Slight brightness increase for glow effect */
+}
+
+/* Projects Section */
+.projects {
+  padding: 60px 40px;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.project-card {
+  background: var(--card-bg);
+  padding: 20px; /* Same as gallery cards */
+  text-align: center;
+  border-radius: 10px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease; /* Same transitions */
+  cursor: pointer;
+}
+.project-card img {
+  width: 100%; /* Responsive within card */
+  max-width: 150px; /* Same as gallery images */
+  height: auto; /* Maintains aspect ratio */
+  border-radius: 5px; /* Slight rounding for style */
+  display: block; /* Removes inline spacing */
+  margin: 0 auto 10px; /* Centers and adds bottom margin */
+}
+
+.project-card:hover {
+  transform: scale(1.05); /* Same scale as gallery */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); /* Same shadow */
+  background-color: var(--hero-bg); /* Same background change */
+}
+
+.project-link {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 16px;
+  background-color: var(--primary-color);
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+  font-size: 0.9rem;
+}
+
+.project-link:hover {
+  background-color: var(--accent-color);
+  transform: scale(1.05);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .projects-grid {
+    grid-template-columns: 1fr; /* Stacks like gallery */
+  }
 }
